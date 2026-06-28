@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /django-admin/
+Disallow: /ckeditor/
+Disallow: /login/
+Disallow: /register/
+Disallow: /dashboard/
+Disallow: /admin-panel/
+
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

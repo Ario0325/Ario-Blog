@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}پنل مدیریت — آریو بلاگ{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@latest/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'assets/css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/admin-panel.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <div class="logo-icon"><i class="bx bx-pen"></i></div>
+        <div class="logo-text">Ario<span>Blog</span></div>
+      </div>
+
+      <nav class="admin-sidebar-nav">
+        <div class="admin-nav-section">
+          <div class="admin-nav-label">منوی اصلی</div>
+          <a href="{% url 'Accounts_Module:admin_dashboard' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            <i class="bx bx-grid-alt"></i> داشبورد
+          </a>
+          <a href="{% url 'Accounts_Module:admin_posts' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_posts' %}active{% endif %}">
+            <i class="bx bx-file"></i> مقالات
+            <span class="nav-badge accent">12</span>
+          </a>
+          <a href="{% url 'Accounts_Module:admin_comments' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_comments' %}active{% endif %}">
+            <i class="bx bx-comment"></i> نظرات
+            <span class="nav-badge">5</span>
+          </a>
+          <a href="{% url 'Accounts_Module:admin_categories' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_categories' %}active{% endif %}">
+            <i class="bx bx-folder"></i> دسته‌بندی‌ها
+          </a>
+          <a href="{% url 'Accounts_Module:admin_messages' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_messages' or request.resolver_match.url_name == 'admin_message_detail' %}active{% endif %}">
+            <i class="bx bx-envelope"></i> پیام‌های تماس
+            {% if unread_messages_count %}<span class="nav-badge danger">{{ unread_messages_count }}</span>{% endif %}
+          </a>
+        </div>
+
+        <div class="admin-nav-section">
+          <div class="admin-nav-label">مدیریت</div>
+          <a href="{% url 'Accounts_Module:admin_users' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_users' %}active{% endif %}">
+            <i class="bx bx-group"></i> کاربران
+          </a>
+          <a href="{% url 'Accounts_Module:admin_media' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_media' %}active{% endif %}">
+            <i class="bx bx-image"></i> رسانه
+          </a>
+        </div>
+
+        <div class="admin-nav-section">
+          <div class="admin-nav-label">تنظیمات</div>
+          <a href="{% url 'Accounts_Module:admin_settings' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_settings' %}active{% endif %}">
+            <i class="bx bx-cog"></i> تنظیمات سایت
+          </a>
+          <a href="{% url 'Home_Module:home' %}" class="admin-nav-item">
+            <i class="bx bx-globe"></i> مشاهده سایت
+          </a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-sidebar-user">
+          {% if profile.get_avatar_url %}
+            <img src="{{ profile.get_avatar_url }}" alt="آواتار">
+          {% else %}
+            <div class="user-avatar-placeholder">{{ request.user.get_full_name|first|default:request.user.username|first }}</div>
+          {% endif %}
+          <div class="user-info">
+            <div class="user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+            <div class="user-role">مدیر سایت</div>
+          </div>
+          <a href="{% url 'Accounts_Module:logout' %}" style="color:var(--text-muted);font-size:18px;" title="خروج">
+            <i class="bx bx-log-out"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-right">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="منو">
+            <i class="bx bx-menu"></i>
+          </button>
+          <div class="admin-search">
+            <i class="bx bx-search"></i>
+            <input type="text" placeholder="جستجو کنید...">
+          </div>
+        </div>
+        <div class="admin-topbar-left">
+          <a href="{% url 'Accounts_Module:admin_comments' %}" class="topbar-btn" title="نظرات در انتظار تایید" style="position:relative;text-decoration:none;">
+            <i class="bx bx-comment"></i>
+            {% if pending_comments_count %}
+            <span style="position:absolute;top:-2px;left:-2px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px;">{{ pending_comments_count }}</span>
+            {% endif %}
+          </a>
+          <a href="{% url 'Accounts_Module:admin_messages' %}" class="topbar-btn" title="پیام‌های جدید" style="position:relative;text-decoration:none;">
+            <i class="bx bx-envelope"></i>
+            {% if unread_messages_count %}
+            <span style="position:absolute;top:-2px;left:-2px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px;">{{ unread_messages_count }}</span>
+            {% endif %}
+          </a>
+          {% if profile.get_avatar_url %}
+            <img src="{{ profile.get_avatar_url }}" alt="آواتار" class="topbar-avatar">
+          {% else %}
+            <div class="topbar-avatar" style="background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;border:2px solid var(--border-color);cursor:pointer;">
+              {{ request.user.get_full_name|first|default:request.user.username|first }}
+            </div>
+          {% endif %}
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        {% if messages %}
+          {% for message in messages %}
+          <div style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);margin-bottom:var(--space-4);font-size:14px;display:flex;align-items:center;gap:var(--space-2);
+            {% if message.tags == 'success' %}background:rgba(52,211,153,0.1);border:1px solid var(--success);color:var(--success);
+            {% elif message.tags == 'error' %}background:rgba(248,113,113,0.1);border:1px solid var(--danger);color:var(--danger);
+            {% elif message.tags == 'warning' %}background:rgba(251,191,36,0.1);border:1px solid var(--warning);color:var(--warning);
+            {% else %}background:rgba(124,92,252,0.1);border:1px solid var(--accent);color:var(--accent);{% endif %}">
+            {% if message.tags == 'success' %}<i class="bx bx-check-circle"></i>
+            {% elif message.tags == 'error' %}<i class="bx bx-error-circle"></i>
+            {% elif message.tags == 'warning' %}<i class="bx bx-error"></i>
+            {% else %}<i class="bx bx-info-circle"></i>{% endif %}
+            {{ message }}
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('adminSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

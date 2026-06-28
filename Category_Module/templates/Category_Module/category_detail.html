@@ -1,0 +1,165 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}{{ category.title }} — آریو بلاگ{% endblock %}
+{% block meta_description %}{{ category.description|default:category.title }}{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="{% url 'Home_Module:home' %}">خانه</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <a href="{% url 'Category_Module:category_list' %}">دسته‌بندی‌ها</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <span class="current">{{ category.title }}</span>
+    </nav>
+    <h1>{{ category.title }}</h1>
+    {% if category.description %}
+    <p>{{ category.description }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if subcategories %}
+<div class="container" style="margin-bottom:var(--space-8);">
+  <div class="category-chips">
+    {% for sub in subcategories %}
+    <a href="{{ sub.get_absolute_url }}" class="category-chip">{{ sub.title }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="container two-column">
+  <div class="main-content">
+
+    <div class="post-grid">
+      {% for post in posts %}
+      <article class="post-card reveal">
+        <div class="post-card-image">
+          {% if post.cover_image %}
+          <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+          {% else %}
+          <img src="https://picsum.photos/600/375?random={{ forloop.counter }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+          {% endif %}
+        </div>
+        <div class="post-card-body">
+          {% if post.category %}
+          <a href="{{ post.category.get_absolute_url }}" class="badge post-card-category">{{ post.category.title }}</a>
+          {% endif %}
+          <h3 class="post-card-title">
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+          </h3>
+          {% if post.excerpt %}
+          <p class="post-card-excerpt">{{ post.excerpt|truncatewords:30 }}</p>
+          {% endif %}
+          <div class="post-card-meta">
+            {% if post.author.profile.avatar %}
+            <img src="{{ post.author.profile.avatar.url }}" alt="{{ post.author.get_full_name }}" width="24" height="24" loading="lazy">
+            {% else %}
+            <img src="https://i.pravatar.cc/48?img={{ forloop.counter }}" alt="{{ post.author.get_full_name }}" width="24" height="24" loading="lazy">
+            {% endif %}
+            <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+            <span class="separator">●</span>
+            <span>{{ post.created_at|persian_date }}</span>
+            <span class="separator">●</span>
+            <span>{{ post.read_time|persian_digits }} دقیقه</span>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty-state" style="grid-column:1/-1;">
+        <i class="bx bx-file-blank"></i>
+        <h3>هنوز مقاله‌ای در این دسته‌بندی منتشر نشده</h3>
+        <p>به زودی مقالات جدیدی اضافه خواهد شد.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if posts.has_other_pages %}
+    <nav class="pagination" aria-label="صفحه‌بندی">
+      {% if posts.has_previous %}
+      <a href="?page={{ posts.previous_page_number }}" class="pagination-item pagination-arrow prev" aria-label="صفحه قبلی">
+        <i class="bx bx-chevron-right"></i>
+      </a>
+      {% endif %}
+
+      {% for num in posts.paginator.page_range %}
+      <a href="?page={{ num }}" class="pagination-item {% if posts.number == num %}active{% endif %}" {% if posts.number == num %}aria-current="page"{% endif %}>
+        {{ num|persian_digits }}
+      </a>
+      {% endfor %}
+
+      {% if posts.has_next %}
+      <a href="?page={{ posts.next_page_number }}" class="pagination-item pagination-arrow next" aria-label="صفحه بعدی">
+        <i class="bx bx-chevron-left"></i>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-widget">
+      <h3>جستجو</h3>
+      <form action="{% url 'Blog_Module:search' %}" method="get">
+        <div class="sidebar-search">
+          <input type="text" name="q" placeholder="جستجو کنید...">
+          <button type="submit" aria-label="جستجو"><i class="bx bx-search"></i></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3>دسته‌بندی‌ها</h3>
+      <div class="category-list">
+        {% for cat in all_categories %}
+        <div class="category-list-item">
+          <a href="{{ cat.get_absolute_url }}" {% if cat.id == category.id %}style="color:var(--accent);font-weight:600;"{% endif %}>{{ cat.title }}</a>
+          <span class="category-list-count">{{ cat.post_count|default:0|persian_digits }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if tags %}
+    <div class="sidebar-widget">
+      <h3>برچسب‌ها</h3>
+      <div class="tag-cloud">
+        {% for tag in tags %}
+        <a href="#" class="badge">{{ tag.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if recent_posts %}
+    <div class="sidebar-widget">
+      <h3>آخرین مقالات</h3>
+      <div class="popular-posts-list">
+        {% for rp in recent_posts %}
+        <div class="popular-post-item">
+          {% if rp.cover_image %}
+          <img src="{{ rp.cover_image.url }}" alt="{{ rp.title }}" width="72" height="56" loading="lazy">
+          {% else %}
+          <img src="https://picsum.photos/144/112?random={{ forloop.counter }}" alt="{{ rp.title }}" width="72" height="56" loading="lazy">
+          {% endif %}
+          <div class="popular-post-info">
+            <a href="{{ rp.get_absolute_url }}">{{ rp.title|truncatewords:8 }}</a>
+            <span>{{ rp.created_at|persian_date }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </aside>
+</div>
+
+{% endblock %}

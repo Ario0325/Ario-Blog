@@ -1,0 +1,73 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}مدیریت نظرات — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2><i class="bx bx-comment" style="color:var(--accent-secondary);"></i> مدیریت نظرات</h2>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h3>همه نظرات</h3>
+  </div>
+  <div class="admin-card-body" style="padding:0;">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>کاربر</th>
+          <th>نظر</th>
+          <th>مقاله</th>
+          <th>وضعیت</th>
+          <th>تاریخ</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for comment in comments %}
+        <tr>
+          <td>
+            <div class="table-user">
+              <div class="avatar-placeholder">{% if comment.user %}{{ comment.user.get_full_name|first|default:"?" }}{% else %}{{ comment.name|first|default:"?" }}{% endif %}</div>
+              <span>{% if comment.user %}{{ comment.user.get_full_name|default:comment.user.username }}{% else %}{{ comment.name }}{% endif %}</span>
+            </div>
+          </td>
+          <td><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:250px;">{{ comment.body }}</span></td>
+          <td><span class="table-post-title">{{ comment.post.title }}</span></td>
+          <td>
+            {% if comment.is_approved %}
+              <span class="badge badge-success">تایید شده</span>
+            {% else %}
+              <span class="badge badge-warning">در انتظار</span>
+            {% endif %}
+          </td>
+          <td>{{ comment.created_at|persian_date }}</td>
+          <td>
+            <div class="table-actions">
+              {% if not comment.is_approved %}
+                <form method="post" action="{% url 'Accounts_Module:admin_comment_approve' comment.pk %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="table-action-btn" title="تایید"><i class="bx bx-check"></i></button>
+                </form>
+              {% endif %}
+              <a href="{% url 'Accounts_Module:admin_comment_delete' comment.pk %}" class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" style="text-align:center;padding:var(--space-10);color:var(--text-muted);">
+            <i class="bx bx-comment" style="font-size:48px;display:block;margin-bottom:var(--space-4);opacity:0.3;"></i>
+            هنوز نظری ثبت نشده است
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

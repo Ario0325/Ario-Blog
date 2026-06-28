@@ -1,0 +1,86 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+
+{% block title %}تماس با ما — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>تماس با ما</h1>
+    <p>ما همیشه آماده شنیدن نظرات، پیشنهادات و سوالات شما هستیم</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="contact-grid" style="margin-bottom:var(--space-10);">
+
+    <div class="contact-form-section reveal">
+      <h2>پیام بفرستید</h2>
+      <form method="post" action="{% url 'Core_Module:contact_submit' %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="contact-name" class="form-label">نام و نام خانوادگی</label>
+          <input type="text" id="contact-name" name="name" class="form-input" placeholder="نام خود را وارد کنید" required>
+        </div>
+        <div class="form-group">
+          <label for="contact-email" class="form-label">ایمیل</label>
+          <input type="email" id="contact-email" name="email" class="form-input" placeholder="email@example.com" dir="ltr" required>
+        </div>
+        <div class="form-group">
+          <label for="contact-subject" class="form-label">موضوع</label>
+          <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="موضوع پیام">
+        </div>
+        <div class="form-group">
+          <label for="contact-message" class="form-label">پیام</label>
+          <textarea id="contact-message" name="message" class="form-input" placeholder="پیام خود را بنویسید..." rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">ارسال پیام</button>
+      </form>
+    </div>
+
+    <div class="contact-info-section reveal reveal-delay-2">
+      <h2>اطلاعات تماس</h2>
+
+      <div class="contact-info-card">
+        <i class="bx bx-envelope"></i>
+        <div>
+          <h4>ایمیل</h4>
+          <p>{{ settings.email }}</p>
+        </div>
+      </div>
+
+      <div class="contact-info-card">
+        <i class="bx bx-phone"></i>
+        <div>
+          <h4>تلفن</h4>
+          <p>{{ settings.phone }}</p>
+        </div>
+      </div>
+
+      <div class="contact-info-card">
+        <i class="bx bx-map"></i>
+        <div>
+          <h4>آدرس</h4>
+          <p>{{ settings.address }}</p>
+        </div>
+      </div>
+
+      <div class="contact-info-card">
+        <i class="bx bx-time-five"></i>
+        <div>
+          <h4>ساعات کاری</h4>
+          <p>{{ settings.working_hours }}</p>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <i class="bx bx-map-pin" style="font-size:24px;margin-inline-end:8px;"></i>
+        نقشه در اینجا نمایش داده می‌شود
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

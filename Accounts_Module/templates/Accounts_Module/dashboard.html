@@ -1,0 +1,176 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}داشبورد — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="{% url 'Home_Module:home' %}">خانه</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <span class="current">داشبورد</span>
+    </nav>
+    <h1>داشبورد</h1>
+    <p>خوش آمدید {{ request.user.get_full_name|default:request.user.username }}</p>
+  </div>
+</div>
+
+<div class="container" style="margin-bottom:var(--space-10);">
+  <div class="two-column">
+
+    <div class="main-content">
+
+      <div class="post-grid" style="grid-template-columns:{% if request.user.is_staff %}repeat(2,1fr){% else %}1fr{% endif %};gap:var(--space-5);margin-bottom:var(--space-6);">
+        {% if request.user.is_staff %}
+        <div class="stat-card" onclick="toggleSection('posts')" id="card-posts" style="cursor:pointer;">
+          <div class="stat-number">{{ user_posts|length }}</div>
+          <div class="stat-label"><i class="bx bx-file" style="margin-inline-end:4px;"></i> مقالات من</div>
+        </div>
+        {% endif %}
+        <div class="stat-card" onclick="toggleSection('comments')" id="card-comments" style="cursor:pointer;">
+          <div class="stat-number">{{ user_comments|length }}</div>
+          <div class="stat-label"><i class="bx bx-comment" style="margin-inline-end:4px;"></i> نظرات من</div>
+        </div>
+      </div>
+
+      {% if request.user.is_staff %}
+      <div id="section-posts" class="dashboard-section" style="display:none;">
+        <div class="sidebar-widget" style="margin-bottom:var(--space-6);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4);">
+            <h3 style="margin:0;"><i class="bx bx-file" style="margin-inline-end:6px;"></i> مقالات من</h3>
+            <span onclick="toggleSection('posts')" style="cursor:pointer;font-size:13px;color:var(--text-muted);">بستن <i class="bx bx-x"></i></span>
+          </div>
+          {% if user_posts %}
+          <div style="display:grid;gap:var(--space-3);">
+            {% for post in user_posts %}
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-3);background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border-color);">
+              <div>
+                <a href="{% url 'Blog_Module:post_detail' post.slug %}" style="font-weight:600;color:var(--text-primary);text-decoration:none;">{{ post.title }}</a>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">{{ post.created_at|persian_date }}</div>
+              </div>
+              <span style="font-size:12px;padding:4px 10px;border-radius:20px;{% if post.status == 'published' %}background:rgba(34,197,94,0.1);color:#22c55e{% else %}background:rgba(234,179,8,0.1);color:#eab308{% endif %};">
+                {% if post.status == 'published' %}منتشر شده{% else %}پیش‌نویس{% endif %}
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="text-align:center;color:var(--text-muted);padding:var(--space-6);">هنوز مقاله‌ای ایجاد نکرده‌اید.</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div id="section-comments" class="dashboard-section" style="display:none;">
+        <div class="sidebar-widget" style="margin-bottom:var(--space-6);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4);">
+            <h3 style="margin:0;"><i class="bx bx-comment" style="margin-inline-end:6px;"></i> نظرات من</h3>
+            <span onclick="toggleSection('comments')" style="cursor:pointer;font-size:13px;color:var(--text-muted);">بستن <i class="bx bx-x"></i></span>
+          </div>
+          {% if user_comments %}
+          <div style="display:grid;gap:var(--space-3);">
+            {% for comment in user_comments %}
+            <div style="padding:var(--space-3);background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border-color);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <a href="{% url 'Blog_Module:post_detail' comment.post.slug %}" style="font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;">{{ comment.post.title }}</a>
+                <span style="font-size:11px;padding:3px 8px;border-radius:20px;{% if comment.is_approved %}background:rgba(34,197,94,0.1);color:#22c55e{% else %}background:rgba(234,179,8,0.1);color:#eab308{% endif %};">
+                  {% if comment.is_approved %}تایید شده{% else %}در انتظار تایید{% endif %}
+                </span>
+              </div>
+              <p style="font-size:14px;color:var(--text-secondary);margin:0;line-height:1.7;">{{ comment.body|truncatewords:30 }}</p>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">{{ comment.created_at|persian_date }}</div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="text-align:center;color:var(--text-muted);padding:var(--space-6);">هنوز نظری ثبت نکرده‌اید.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h3>اطلاعات حساب کاربری</h3>
+        <div style="display:grid;gap:var(--space-4);font-size:14px;">
+          <div style="display:flex;justify-content:space-between;padding-block:var(--space-2);border-bottom:1px solid var(--border-color);">
+            <span style="color:var(--text-muted);">نام کاربری</span>
+            <span>{{ request.user.username }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-block:var(--space-2);border-bottom:1px solid var(--border-color);">
+            <span style="color:var(--text-muted);">ایمیل</span>
+            <span dir="ltr">{{ request.user.email|default:"—" }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-block:var(--space-2);border-bottom:1px solid var(--border-color);">
+            <span style="color:var(--text-muted);">نام</span>
+            <span>{{ request.user.get_full_name|default:"—" }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-block:var(--space-2);">
+            <span style="color:var(--text-muted);">تاریخ عضویت</span>
+            <span>{{ request.user.date_joined|persian_date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3>منوی کاربری</h3>
+        <div class="category-list">
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:dashboard' %}" style="color:var(--accent);font-weight:600;">
+              <i class="bx bx-grid-alt" style="margin-inline-end:8px;"></i> داشبورد
+            </a>
+          </div>
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:edit_profile' %}">
+              <i class="bx bx-user" style="margin-inline-end:8px;"></i> ویرایش پروفایل
+            </a>
+          </div>
+          {% if request.user.is_staff %}
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:admin_dashboard' %}" style="color:var(--accent);">
+              <i class="bx bx-shield-quarter" style="margin-inline-end:8px;"></i> پنل مدیریت
+            </a>
+          </div>
+          {% endif %}
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:change_password' %}">
+              <i class="bx bx-lock-alt" style="margin-inline-end:8px;"></i> تغییر رمز عبور
+            </a>
+          </div>
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:logout' %}" style="color:var(--danger);">
+              <i class="bx bx-log-out" style="margin-inline-end:8px;"></i> خروج
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {% if profile.get_avatar_url %}
+      <div class="sidebar-widget" style="text-align:center;">
+        <img src="{{ profile.get_avatar_url }}" alt="آواتار" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:var(--space-3);">
+        <p style="font-size:14px;color:var(--text-secondary);">{{ request.user.get_full_name|default:request.user.username }}</p>
+      </div>
+      {% endif %}
+    </aside>
+
+  </div>
+</div>
+
+<script>
+function toggleSection(name) {
+  var section = document.getElementById('section-' + name);
+  var card = document.getElementById('card-' + name);
+  if (section.style.display === 'none') {
+    section.style.display = 'block';
+    if (card) card.style.borderColor = 'var(--accent)';
+  } else {
+    section.style.display = 'none';
+    if (card) card.style.borderColor = '';
+  }
+}
+</script>
+
+{% endblock %}

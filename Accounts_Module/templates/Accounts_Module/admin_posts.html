@@ -1,0 +1,78 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}مدیریت مقالات — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2><i class="bx bx-file" style="color:var(--accent);"></i> مدیریت مقالات</h2>
+  <a href="{% url 'Accounts_Module:admin_post_create' %}" class="btn btn-primary btn-sm">
+    <i class="bx bx-plus"></i> مقاله جدید
+  </a>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h3>همه مقالات</h3>
+    <div class="admin-search" style="width:240px;">
+      <i class="bx bx-search"></i>
+      <input type="text" placeholder="جستجو در مقالات...">
+    </div>
+  </div>
+  <div class="admin-card-body" style="padding:0;">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>عنوان</th>
+          <th>نویسنده</th>
+          <th>دسته‌بندی</th>
+          <th>وضعیت</th>
+          <th>بازدید</th>
+          <th>تاریخ</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+        <tr>
+          <td><span class="table-post-title">{{ post.title }}</span></td>
+          <td>
+            <div class="table-user">
+              <div class="avatar-placeholder">{{ post.author.get_full_name|first|default:"?" }}</div>
+              <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+            </div>
+          </td>
+          <td>{{ post.category.title|default:"—" }}</td>
+          <td>
+            {% if post.status == 'published' %}
+              <span class="badge badge-success">منتشر شده</span>
+            {% else %}
+              <span class="badge badge-warning">پیش‌نویس</span>
+            {% endif %}
+          </td>
+          <td>{{ post.views_count|default:"0" }}</td>
+          <td>{{ post.created_at|persian_date }}</td>
+          <td>
+            <div class="table-actions">
+              <a href="{% url 'Blog_Module:post_detail' post.slug %}" class="table-action-btn" title="مشاهده"><i class="bx bx-show"></i></a>
+              <a href="{% url 'Accounts_Module:admin_post_edit' post.pk %}" class="table-action-btn" title="ویرایش"><i class="bx bx-edit"></i></a>
+              <a href="{% url 'Accounts_Module:admin_post_delete' post.pk %}" class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" style="text-align:center;padding:var(--space-10);color:var(--text-muted);">
+            <i class="bx bx-file" style="font-size:48px;display:block;margin-bottom:var(--space-4);opacity:0.3;"></i>
+            هنوز مقاله‌ای ایجاد نشده است
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

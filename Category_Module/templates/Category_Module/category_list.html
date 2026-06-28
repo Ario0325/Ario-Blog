@@ -1,0 +1,49 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}دسته‌بندی‌ها — آریو بلاگ{% endblock %}
+{% block meta_description %}لیست تمام دسته‌بندی‌های مقالات آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="{% url 'Home_Module:home' %}">خانه</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <span class="current">دسته‌بندی‌ها</span>
+    </nav>
+    <h1>دسته‌بندی‌ها</h1>
+    <p>مقالات را بر اساس موضوع مورد علاقه خود پیدا کنید</p>
+  </div>
+</div>
+
+<div class="container" style="margin-bottom:var(--space-10);">
+
+  <div class="post-grid" style="grid-template-columns:repeat(3,1fr);gap:var(--space-6);">
+
+    {% for cat in categories %}
+    <a href="{{ cat.get_absolute_url }}" class="team-card reveal reveal-delay-{{ forloop.counter }}">
+      <div style="font-size:40px;color:var(--accent);margin-bottom:var(--space-4);">
+        <i class="bx {{ cat.icon }}"></i>
+      </div>
+      <h4>{{ cat.title }}</h4>
+      <div class="role">{{ cat.post_count|default:0 }} مقاله</div>
+      {% if cat.description %}
+      <p>{{ cat.description|truncatewords:20 }}</p>
+      {% endif %}
+    </a>
+    {% empty %}
+    <div class="empty-state" style="grid-column:1/-1;">
+      <i class="bx bx-folder-open"></i>
+      <h3>هنوز دسته‌بندی‌ای ایجاد نشده</h3>
+      <p>به زودی دسته‌بندی‌های متنوعی اضافه خواهد شد.</p>
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}

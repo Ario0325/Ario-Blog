@@ -1,0 +1,84 @@
+{% load static %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{% url 'Home_Module:home' %}" class="logo">
+      <span class="logo-icon"><i class="bx bx-pen"></i></span>
+      <span>{{ site_settings.logo_text|default:"آریو بلاگ" }}</span>
+    </a>
+
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="{% url 'Home_Module:home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}" {% if request.path == '/' %}aria-current="page"{% endif %}>خانه</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'Blog_Module:blog_list' %}" class="nav-link {% if request.path == '/blog/' %}active{% endif %}" {% if request.path == '/blog/' %}aria-current="page"{% endif %}>مقالات</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'Category_Module:category_list' %}" class="nav-link {% if request.path == '/categories/' %}active{% endif %}" {% if request.path == '/categories/' %}aria-current="page"{% endif %} aria-expanded="false" aria-haspopup="true">
+            دسته‌بندی‌ها
+            <i class="bx bx-chevron-down chevron"></i>
+          </a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              {% for cat in navbar_categories %}
+              <a href="{{ cat.get_absolute_url }}" class="mega-menu-item"><i class="bx {{ cat.icon }}"></i> {{ cat.title }}</a>
+              {% empty %}
+              <a href="{% url 'Category_Module:category_list' %}" class="mega-menu-item"><i class="bx bx-folder"></i> همه دسته‌بندی‌ها</a>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'Core_Module:about' %}" class="nav-link {% if request.path == '/about/' %}active{% endif %}" {% if request.path == '/about/' %}aria-current="page"{% endif %}>درباره ما</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'Core_Module:contact' %}" class="nav-link {% if request.path == '/contact/' %}active{% endif %}" {% if request.path == '/contact/' %}aria-current="page"{% endif %}>تماس</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="utility-cluster">
+      <button class="search-toggle" aria-label="جستجو">
+        <i class="bx bx-search"></i>
+      </button>
+      <div class="search-box">
+        <form action="{% url 'Blog_Module:search' %}" method="get" style="display:flex;align-items:center;">
+          <input type="text" name="q" class="search-input" placeholder="جستجو کنید..." aria-label="جستجو">
+        </form>
+      </div>
+      {% if user.is_authenticated %}
+      <div class="user-menu">
+        <button class="user-avatar-btn" aria-expanded="false" aria-haspopup="true">
+          {% if user.profile.get_avatar_url %}
+          <img src="{{ user.profile.get_avatar_url }}" alt="{{ user.get_full_name }}" width="36" height="36">
+          {% else %}
+          <span style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;">{{ user.get_full_name|first|default:user.username|first }}</span>
+          {% endif %}
+          <i class="bx bx-chevron-down chevron"></i>
+        </button>
+        <div class="dropdown-menu" style="min-width:200px;">
+          <div style="padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-color);margin-bottom:var(--space-2);">
+            <div style="font-size:14px;font-weight:600;">{{ user.get_full_name|default:user.username }}</div>
+            <div style="font-size:12px;color:var(--text-muted);">{{ user.email }}</div>
+          </div>
+          <a href="{% url 'Accounts_Module:dashboard' %}" class="dropdown-item"><i class="bx bx-grid-alt"></i> داشبورد</a>
+          {% if user.is_staff %}
+          <a href="{% url 'Accounts_Module:admin_dashboard' %}" class="dropdown-item" style="color:var(--accent);"><i class="bx bx-shield-quarter"></i> پنل مدیریت</a>
+          {% endif %}
+          <a href="{% url 'Accounts_Module:edit_profile' %}" class="dropdown-item"><i class="bx bx-user"></i> ویرایش پروفایل</a>
+          <a href="{% url 'Accounts_Module:logout' %}" class="dropdown-item" style="color:var(--danger);"><i class="bx bx-log-out"></i> خروج</a>
+        </div>
+      </div>
+      {% else %}
+      <a href="{% url 'Accounts_Module:login' %}" class="btn-login"><i class="bx bx-log-in"></i> ورود</a>
+      {% endif %}
+    </div>
+
+    <button class="hamburger" aria-label="منو" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

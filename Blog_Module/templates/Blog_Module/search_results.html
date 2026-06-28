@@ -1,0 +1,78 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}نتایج جستجو — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top:var(--space-8);">
+
+  <div class="search-header">
+    <form action="{% url 'Blog_Module:search' %}" method="get" style="display:flex;gap:var(--space-3);margin-bottom:var(--space-4);">
+      <input type="text" name="q" class="form-input" value="{{ query }}" placeholder="جستجو کنید..." style="height:56px;font-size:16px;">
+      <button type="submit" class="btn btn-primary"><i class="bx bx-search"></i> جستجو</button>
+    </form>
+    <p class="search-result-count">
+      {% if query %}
+      {{ posts.paginator.count }} نتیجه برای «{{ query }}» یافت شد
+      {% else %}
+      عبارت جستجو را وارد کنید
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="post-grid" style="margin-bottom:var(--space-8);">
+    {% for post in posts %}
+    <article class="post-card reveal">
+      <div class="post-card-image">
+        {% if post.cover_image %}
+        <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+        {% else %}
+        <img src="https://picsum.photos/600/375?random={{ forloop.counter }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+        {% endif %}
+      </div>
+      <div class="post-card-body">
+        {% if post.category %}
+        <a href="{{ post.category.get_absolute_url }}" class="badge post-card-category">{{ post.category.title }}</a>
+        {% endif %}
+        <h3 class="post-card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        {% if post.excerpt %}
+        <p class="post-card-excerpt">{{ post.excerpt|truncatewords:25 }}</p>
+        {% endif %}
+        <div class="post-card-meta">
+          <img src="https://i.pravatar.cc/48?img={{ forloop.counter }}" alt="" width="24" height="24" loading="lazy">
+          <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+          <span class="separator">●</span>
+          <span>{{ post.created_at|persian_date }}</span>
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    {% if query %}
+    <div class="empty-state" style="grid-column:1/-1;">
+      <i class="bx bx-search-alt"></i>
+      <h3>نتیجه‌ای یافت نشد</h3>
+      <p>عبارت جستجوی دیگری را امتحان کنید.</p>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if posts.has_other_pages %}
+  <nav class="pagination" aria-label="صفحه‌بندی">
+    {% if posts.has_previous %}
+    <a href="?q={{ query }}&page={{ posts.previous_page_number }}" class="pagination-item pagination-arrow prev"><i class="bx bx-chevron-right"></i></a>
+    {% endif %}
+    {% for num in posts.paginator.page_range %}
+    <a href="?q={{ query }}&page={{ num }}" class="pagination-item {% if posts.number == num %}active{% endif %}">{{ num|persian_digits }}</a>
+    {% endfor %}
+    {% if posts.has_next %}
+    <a href="?q={{ query }}&page={{ posts.next_page_number }}" class="pagination-item pagination-arrow next"><i class="bx bx-chevron-left"></i></a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}آریو بلاگ — خانه{% endblock %}
+
+{% block content %}
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <h1>به دنیای مقالات فارسی خوش آمدید</h1>
+          <p>جدیدترین مقالات، آموزش‌ها و اخبار دنیای تکنولوژی، برنامه‌نویسی و طراحی را اینجا بخوانید. ما هر روز محتوای تازه و کاربردی منتشر می‌کنیم.</p>
+          <div class="btn-group" style="display:flex;gap:var(--space-3);">
+            <a href="{% url 'Blog_Module:blog_list' %}" class="btn btn-primary">مشاهده مقالات</a>
+            <a href="{% url 'Core_Module:about' %}" class="btn btn-secondary">درباره ما</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="hero-visual-placeholder">
+            {% if site_settings.hero_image %}
+              <img src="{{ site_settings.hero_image.url }}" alt="{{ site_settings.site_name }}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);">
+            {% else %}
+              <i class="bx bx-edit-alt"></i>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Posts -->
+    <section class="container" style="margin-bottom:var(--space-10);">
+      <div class="section-header reveal">
+        <h2>آخرین مقالات</h2>
+        <a href="{% url 'Blog_Module:blog_list' %}" class="btn-ghost">مشاهده همه <i class="bx bx-left-arrow-alt"></i></a>
+      </div>
+      <div class="post-grid">
+
+        {% for post in posts %}
+        <article class="post-card reveal reveal-delay-{{ forloop.counter }}">
+          <div class="post-card-image">
+            {% if post.cover_image %}
+            <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+            {% else %}
+            <img src="https://picsum.photos/600/375?random={{ forloop.counter }}" alt="{{ post.title }}" loading="lazy" width="600" height="375">
+            {% endif %}
+          </div>
+          <div class="post-card-body">
+            {% if post.category %}
+            <a href="{{ post.category.get_absolute_url }}" class="badge post-card-category">{{ post.category.title }}</a>
+            {% endif %}
+            <h3 class="post-card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+            {% if post.excerpt %}
+            <p class="post-card-excerpt">{{ post.excerpt|truncatewords:30 }}</p>
+            {% endif %}
+            <div class="post-card-meta">
+              {% if post.author.profile.avatar %}
+              <img src="{{ post.author.profile.avatar.url }}" alt="{{ post.author.get_full_name }}" width="24" height="24" loading="lazy">
+              {% else %}
+              <img src="https://i.pravatar.cc/48?img={{ forloop.counter }}" alt="{{ post.author.get_full_name }}" width="24" height="24" loading="lazy">
+              {% endif %}
+              <span class="author-name">{{ post.author.get_full_name|default:post.author.username }}</span>
+              <span class="separator">●</span>
+              <span>{{ post.created_at|persian_date }}</span>
+              <span class="separator">●</span>
+              <span>{{ post.read_time|persian_digits }} دقیقه مطالعه</span>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <div class="empty-state" style="grid-column:1/-1;">
+          <i class="bx bx-file-blank"></i>
+          <h3>هنوز مقاله‌ای منتشر نشده</h3>
+          <p>به زودی مقالات جدیدی اضافه خواهد شد.</p>
+        </div>
+        {% endfor %}
+
+      </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="container" style="margin-bottom:var(--space-10);">
+      <div class="section-header reveal">
+        <h2>دسته‌بندی‌های محبوب</h2>
+      </div>
+      <div class="category-chips reveal">
+        <a href="{% url 'Category_Module:category_list' %}" class="category-chip active">همه</a>
+        {% for cat in categories %}
+        <a href="{{ cat.get_absolute_url }}" class="category-chip">{{ cat.title }}</a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="container">
+      <div class="newsletter-band reveal">
+        <h2>عضو خبرنامه شوید</h2>
+        <p>جدیدترین مقالات و آموزش‌ها را هر هفته در ایمیل خود دریافت کنید. بدون اسپم، فقط محتوای باکیفیت.</p>
+        <form class="newsletter-form" action="{% url 'Core_Module:newsletter_subscribe' %}" method="post">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="ایمیل خود را وارد کنید" dir="ltr" required>
+          <button type="submit" class="btn btn-primary">عضویت</button>
+        </form>
+      </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'shared/base_minimal.html' %}
+{% load static %}
+
+{% block title %}دسترسی مجاز نیست — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="error-page">
+  <div class="error-code">403</div>
+  <h2>دسترسی مجاز نیست</h2>
+  <p>شما اجازه دسترسی به این صفحه را ندارید.</p>
+  <a href="{% url 'Home_Module:home' %}" class="btn btn-primary">
+    <i class="bx bx-home-alt"></i>
+    بازگشت به خانه
+  </a>
+</div>
+
+{% endblock %}

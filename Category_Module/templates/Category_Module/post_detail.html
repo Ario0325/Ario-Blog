@@ -1,0 +1,137 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}{{ post.title }} — آریو بلاگ{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container two-column">
+  <article class="main-content">
+
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="{% url 'Home_Module:home' %}">خانه</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      {% if post.category %}
+      <a href="{% url 'Category_Module:category_list' %}">دسته‌بندی‌ها</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <a href="{{ post.category.get_absolute_url }}">{{ post.category.title }}</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      {% endif %}
+      <span class="current">{{ post.title|truncatewords:5 }}</span>
+    </nav>
+
+    <h1 style="margin-bottom:var(--space-5);">{{ post.title }}</h1>
+
+    <div class="article-meta">
+      <img src="https://i.pravatar.cc/80?img=1" alt="{{ post.author.get_full_name }}" width="40" height="40">
+      <span class="author-name">{{ post.author.get_full_name|default:post.author.username }}</span>
+      <span class="separator">●</span>
+      <span>{{ post.created_at|persian_date }}</span>
+      <span class="separator">●</span>
+      <span>{{ post.read_time|persian_digits }} دقیقه مطالعه</span>
+      {% if post.category %}
+      <span class="separator">●</span>
+      <a href="{{ post.category.get_absolute_url }}" class="badge">{{ post.category.title }}</a>
+      {% endif %}
+    </div>
+
+    {% if post.cover_image %}
+    <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="article-cover" width="900" height="500" loading="lazy">
+    {% else %}
+    <img src="https://picsum.photos/900/500?random={{ post.pk }}" alt="{{ post.title }}" class="article-cover" width="900" height="500" loading="lazy">
+    {% endif %}
+
+    <div class="article-content">
+      {{ post.content|linebreaksbr }}
+    </div>
+
+    {% if post.tags.all %}
+    <div class="article-tags">
+      {% for tag in post.tags.all %}
+      <a href="#" class="badge">{{ tag.title }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="share-buttons">
+      <span>اشتراک‌گذاری:</span>
+      <a href="https://t.me/share/url?url={{ request.build_absolute_uri }}" class="share-btn" aria-label="تلگرام" target="_blank" rel="noopener">
+        <i class="bx bxl-telegram"></i>
+      </a>
+      <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}" class="share-btn" aria-label="توییتر" target="_blank" rel="noopener">
+        <i class="bx bxl-twitter"></i>
+      </a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" class="share-btn" aria-label="لینکدین" target="_blank" rel="noopener">
+        <i class="bx bxl-linkedin"></i>
+      </a>
+      <button class="share-btn" aria-label="کپی لینک" onclick="navigator.clipboard.writeText(window.location.href)">
+        <i class="bx bx-link"></i>
+      </button>
+    </div>
+
+    {% if related_posts %}
+    <section class="related-posts">
+      <h3>مقالات مرتبط</h3>
+      <div class="post-grid" style="grid-template-columns:repeat(3,1fr);">
+        {% for rp in related_posts %}
+        <article class="post-card">
+          <div class="post-card-image">
+            {% if rp.cover_image %}
+            <img src="{{ rp.cover_image.url }}" alt="{{ rp.title }}" loading="lazy" width="600" height="375">
+            {% else %}
+            <img src="https://picsum.photos/600/375?random={{ forloop.counter }}" alt="{{ rp.title }}" loading="lazy" width="600" height="375">
+            {% endif %}
+          </div>
+          <div class="post-card-body">
+            <h3 class="post-card-title"><a href="{{ rp.get_absolute_url }}">{{ rp.title }}</a></h3>
+            <div class="post-card-meta">
+              <span>{{ rp.created_at|persian_date }}</span>
+              <span class="separator">●</span>
+              <span>{{ rp.read_time|persian_digits }} دقیقه</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <h3>جستجو</h3>
+      <div class="sidebar-search">
+        <input type="text" placeholder="جستجو کنید...">
+        <button aria-label="جستجو"><i class="bx bx-search"></i></button>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3>دسته‌بندی‌ها</h3>
+      <div class="category-list">
+        {% for cat in all_categories %}
+        <div class="category-list-item">
+          <a href="{{ cat.get_absolute_url }}">{{ cat.title }}</a>
+          <span class="category-list-count">{{ cat.post_count|default:0|persian_digits }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if tags %}
+    <div class="sidebar-widget">
+      <h3>برچسب‌ها</h3>
+      <div class="tag-cloud">
+        {% for tag in tags %}
+        <a href="#" class="badge">{{ tag.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+
+{% endblock %}

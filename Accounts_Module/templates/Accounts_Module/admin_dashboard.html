@@ -1,0 +1,336 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}داشبورد مدیریت — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Banner -->
+<div class="admin-welcome">
+  <div class="admin-welcome-text">
+    <h2>{{ greeting }} {{ request.user.get_full_name|default:request.user.username }}!</h2>
+    <p>به پنل مدیریت آریو بلاگ خوش آمدید. اینجا می‌توانید مقالات، نظرات و کاربران را مدیریت کنید.</p>
+  </div>
+  <div class="admin-welcome-visual">
+    <i class="bx bx-bar-chart-alt-2"></i>
+  </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="admin-stats-grid">
+
+  <div class="admin-stat-card purple">
+    <div class="admin-stat-card-header">
+      <div class="admin-stat-icon purple"><i class="bx bx-file"></i></div>
+      <div class="admin-stat-trend up"><i class="bx bx-up-arrow-alt"></i> 12%</div>
+    </div>
+    <div class="admin-stat-number">{{ total_posts }}</div>
+    <div class="admin-stat-label">کل مقالات</div>
+    <div class="admin-stat-bar">
+      <div class="admin-stat-bar-fill purple" style="width:72%;"></div>
+    </div>
+  </div>
+
+  <div class="admin-stat-card cyan">
+    <div class="admin-stat-card-header">
+      <div class="admin-stat-icon cyan"><i class="bx bx-comment"></i></div>
+      <div class="admin-stat-trend up"><i class="bx bx-up-arrow-alt"></i> 8%</div>
+    </div>
+    <div class="admin-stat-number">{{ total_comments }}</div>
+    <div class="admin-stat-label">کل نظرات</div>
+    <div class="admin-stat-bar">
+      <div class="admin-stat-bar-fill cyan" style="width:64%;"></div>
+    </div>
+  </div>
+
+  <div class="admin-stat-card green">
+    <div class="admin-stat-card-header">
+      <div class="admin-stat-icon green"><i class="bx bx-group"></i></div>
+      <div class="admin-stat-trend up"><i class="bx bx-up-arrow-alt"></i> 24%</div>
+    </div>
+    <div class="admin-stat-number">{{ total_users }}</div>
+    <div class="admin-stat-label">کاربران ثبت‌نام شده</div>
+    <div class="admin-stat-bar">
+      <div class="admin-stat-bar-fill green" style="width:85%;"></div>
+    </div>
+  </div>
+
+  <div class="admin-stat-card orange">
+    <div class="admin-stat-card-header">
+      <div class="admin-stat-icon orange"><i class="bx bx-show"></i></div>
+      <div class="admin-stat-trend down"><i class="bx bx-down-arrow-alt"></i> 3%</div>
+    </div>
+    <div class="admin-stat-number">{{ total_views }}</div>
+    <div class="admin-stat-label">بازدید این ماه</div>
+    <div class="admin-stat-bar">
+      <div class="admin-stat-bar-fill orange" style="width:58%;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Dashboard Main Grid -->
+<div class="admin-dashboard-grid">
+
+  <!-- Left Column -->
+  <div>
+    <!-- Chart Card -->
+    <div class="admin-card" style="margin-bottom:var(--space-6);">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-line-chart"></i> آمار بازدید</h3>
+        <div style="display:flex;gap:var(--space-2);">
+          <button class="btn btn-sm btn-secondary" style="height:34px;font-size:12px;padding-inline:12px;">هفته</button>
+          <button class="btn btn-sm btn-primary" style="height:34px;font-size:12px;padding-inline:12px;">ماه</button>
+        </div>
+      </div>
+      <div class="admin-card-body">
+        <div class="chart-bars">
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+          <div class="chart-bar"></div>
+        </div>
+        <div class="chart-labels" style="margin-top:var(--space-3);">
+          <span>فروردین</span>
+          <span>اردیبهشت</span>
+          <span>خرداد</span>
+          <span>تیر</span>
+          <span>مرداد</span>
+          <span>شهریور</span>
+          <span>مهر</span>
+          <span>آبان</span>
+          <span>آذر</span>
+          <span>دی</span>
+          <span>بهمن</span>
+          <span>اسفند</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Posts Table -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-file"></i> آخرین مقالات</h3>
+        <a href="{% url 'Accounts_Module:admin_posts' %}" class="btn btn-sm btn-secondary" style="height:34px;font-size:12px;padding-inline:12px;">مشاهده همه</a>
+      </div>
+      <div class="admin-card-body" style="padding:0;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>عنوان</th>
+              <th>دسته‌بندی</th>
+              <th>وضعیت</th>
+              <th>تاریخ</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for post in recent_posts|slice:":5" %}
+            <tr>
+              <td><span class="table-post-title">{{ post.title }}</span></td>
+              <td>{{ post.category.title|default:"—" }}</td>
+              <td>
+                {% if post.status == 'published' %}
+                  <span class="status-dot published"></span>منتشر شده
+                {% else %}
+                  <span class="status-dot draft"></span>پیش‌نویس
+                {% endif %}
+              </td>
+              <td>{{ post.created_at|persian_date }}</td>
+              <td>
+                <div class="table-actions">
+                  <a href="{% url 'Blog_Module:post_detail' post.slug %}" class="table-action-btn" title="مشاهده"><i class="bx bx-show"></i></a>
+                  <a href="{% url 'Accounts_Module:admin_post_edit' post.pk %}" class="table-action-btn" title="ویرایش"><i class="bx bx-edit"></i></a>
+                  <a href="{% url 'Accounts_Module:admin_post_delete' post.pk %}" class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></a>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" style="text-align:center;padding:var(--space-8);color:var(--text-muted);">
+                <i class="bx bx-file" style="font-size:32px;display:block;margin-bottom:var(--space-3);opacity:0.4;"></i>
+                هنوز مقاله‌ای ایجاد نشده است
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Comments -->
+    <div class="admin-card" style="margin-top:var(--space-6);">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-comment"></i> آخرین نظرات</h3>
+        <a href="{% url 'Accounts_Module:admin_comments' %}" class="btn btn-sm btn-secondary" style="height:34px;font-size:12px;padding-inline:12px;">مشاهده همه</a>
+      </div>
+      <div class="admin-card-body" style="padding:0;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>کاربر</th>
+              <th>نظر</th>
+              <th>مقاله</th>
+              <th>تاریخ</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for comment in recent_comments|slice:":5" %}
+            <tr>
+              <td>
+                <div class="table-user">
+                  <div class="avatar-placeholder">{% if comment.user %}{{ comment.user.get_full_name|first|default:"?" }}{% else %}{{ comment.name|first|default:"?" }}{% endif %}</div>
+                  <span>{% if comment.user %}{{ comment.user.get_full_name|default:comment.user.username }}{% else %}{{ comment.name }}{% endif %}</span>
+                </div>
+              </td>
+              <td><span style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:200px;">{{ comment.body }}</span></td>
+              <td><span class="table-post-title">{{ comment.post.title }}</span></td>
+              <td>{{ comment.created_at|persian_date }}</td>
+              <td>
+                <div class="table-actions">
+                  {% if not comment.is_approved %}
+                    <form method="post" action="{% url 'Accounts_Module:admin_comment_approve' comment.pk %}" style="display:inline;">
+                      {% csrf_token %}
+                      <button type="submit" class="table-action-btn" title="تایید"><i class="bx bx-check"></i></button>
+                    </form>
+                  {% endif %}
+                  <a href="{% url 'Accounts_Module:admin_comment_delete' comment.pk %}" class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></a>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" style="text-align:center;padding:var(--space-8);color:var(--text-muted);">
+                <i class="bx bx-comment" style="font-size:32px;display:block;margin-bottom:var(--space-3);opacity:0.4;"></i>
+                هنوز نظری ثبت نشده است
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column (Sidebar) -->
+  <div>
+    <!-- Quick Actions -->
+    <div class="admin-card" style="margin-bottom:var(--space-6);">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-zap"></i> دسترسی سریع</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="quick-actions-grid">
+          <a href="{% url 'Accounts_Module:admin_post_create' %}" class="quick-action-btn">
+            <i class="bx bx-plus-circle"></i> مقاله جدید
+          </a>
+          <a href="{% url 'Accounts_Module:admin_categories' %}" class="quick-action-btn">
+            <i class="bx bx-folder-plus"></i> دسته‌بندی
+          </a>
+          <a href="{% url 'Accounts_Module:admin_media' %}" class="quick-action-btn">
+            <i class="bx bx-image-add"></i> آپلود رسانه
+          </a>
+          <a href="{% url 'Accounts_Module:admin_settings' %}" class="quick-action-btn">
+            <i class="bx bx-cog"></i> تنظیمات
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="admin-card" style="margin-bottom:var(--space-6);">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-history"></i> فعالیت‌های اخیر</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="activity-feed">
+          {% for activity in recent_activities %}
+          <div class="activity-item">
+            <div class="activity-icon {{ activity.type }}">
+              <i class="bx {{ activity.icon }}"></i>
+            </div>
+            <div class="activity-body">
+              <div class="activity-text">{{ activity.text|safe }}</div>
+              <div class="activity-time">{{ activity.time|timesince }} پیش</div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="activity-item">
+            <div class="activity-icon post"><i class="bx bx-info-circle"></i></div>
+            <div class="activity-body">
+              <div class="activity-text">هنوز فعالیتی ثبت نشده است</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Posts -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-trending-up"></i> مقالات پربازدید</h3>
+      </div>
+      <div class="admin-card-body">
+        {% for post in popular_posts|slice:":5" %}
+        <div class="top-post-item">
+          <div class="top-post-rank {% if forloop.counter == 1 %}gold{% elif forloop.counter == 2 %}silver{% elif forloop.counter == 3 %}bronze{% endif %}">{{ forloop.counter }}</div>
+          <div class="top-post-info">
+            <div class="title">{{ post.title }}</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> {{ post.views_count|default:"—" }} بازدید</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="top-post-item">
+          <div class="top-post-rank gold">1</div>
+          <div class="top-post-info">
+            <div class="title">نمونه مقاله اول</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> ۱,۲۳۴ بازدید</div>
+          </div>
+        </div>
+        <div class="top-post-item">
+          <div class="top-post-rank silver">2</div>
+          <div class="top-post-info">
+            <div class="title">نمونه مقاله دوم</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> ۹۸۷ بازدید</div>
+          </div>
+        </div>
+        <div class="top-post-item">
+          <div class="top-post-rank bronze">3</div>
+          <div class="top-post-info">
+            <div class="title">نمونه مقاله سوم</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> ۷۵۶ بازدید</div>
+          </div>
+        </div>
+        <div class="top-post-item">
+          <div class="top-post-rank">4</div>
+          <div class="top-post-info">
+            <div class="title">نمونه مقاله چهارم</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> ۵۴۳ بازدید</div>
+          </div>
+        </div>
+        <div class="top-post-item">
+          <div class="top-post-rank">5</div>
+          <div class="top-post-info">
+            <div class="title">نمونه مقاله پنجم</div>
+            <div class="views"><i class="bx bx-show" style="font-size:12px;"></i> ۳۲۱ بازدید</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'shared/admin_base.html' %}
+{% load persian_date_tags %}
+
+{% block title %}پیام {{ message.name }} — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2>
+    <i class="bx bx-envelope" style="color:var(--accent);"></i>
+    جزئیات پیام
+  </h2>
+  <a href="{% url 'Accounts_Module:admin_messages' %}" class="btn btn-secondary btn-sm">
+    <i class="bx bx-arrow-back"></i> بازگشت
+  </a>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);margin-bottom:var(--space-6);">
+      <div>
+        <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:var(--space-1);">فرستنده</label>
+        <div style="font-size:15px;font-weight:600;">{{ message.name }}</div>
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:var(--space-1);">ایمیل</label>
+        <div style="font-size:15px;direction:ltr;">{{ message.email }}</div>
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:var(--space-1);">موضوع</label>
+        <div style="font-size:15px;font-weight:600;">{{ message.subject }}</div>
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:var(--space-1);">تاریخ</label>
+        <div style="font-size:15px;">{{ message.created_at|persian_date }}</div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--border-color);padding-top:var(--space-5);">
+      <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:var(--space-3);">متن پیام</label>
+      <div style="background:var(--bg-elevated);border-radius:var(--radius-md);padding:var(--space-5);line-height:2;font-size:15px;white-space:pre-wrap;">{{ message.message }}</div>
+    </div>
+
+    <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);border-top:1px solid var(--border-color);padding-top:var(--space-5);">
+      <a href="mailto:{{ message.email }}" class="btn btn-primary">
+        <i class="bx bx-reply"></i> پاسخ از ایمیل
+      </a>
+      <a href="{% url 'Accounts_Module:admin_message_delete' message.pk %}" class="btn btn-secondary" style="color:var(--danger);">
+        <i class="bx bx-trash"></i> حذف
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+{% load persian_date_tags %}
+
+{% block title %}مدیریت کاربران — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2><i class="bx bx-group" style="color:var(--success);"></i> مدیریت کاربران</h2>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h3>همه کاربران</h3>
+    <div class="admin-search" style="width:240px;">
+      <i class="bx bx-search"></i>
+      <input type="text" placeholder="جستجوی کاربر...">
+    </div>
+  </div>
+  <div class="admin-card-body" style="padding:0;">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>کاربر</th>
+          <th>ایمیل</th>
+          <th>نقش</th>
+          <th>تاریخ عضویت</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>
+            <div class="table-user">
+              <div class="avatar-placeholder">{{ u.get_full_name|first|default:u.username|first }}</div>
+              <span>{{ u.get_full_name|default:u.username }}</span>
+            </div>
+          </td>
+          <td dir="ltr">{{ u.email|default:"—" }}</td>
+          <td>
+            {% if u.is_superuser %}
+              <span class="badge badge-danger">مدیر کل</span>
+            {% elif u.is_staff %}
+              <span class="badge">ویرایشگر</span>
+            {% else %}
+              <span class="badge badge-success">کاربر</span>
+            {% endif %}
+          </td>
+          <td>{{ u.date_joined|persian_date }}</td>
+          <td>
+            <div class="table-actions">
+              <button class="table-action-btn" title="ویرایش"><i class="bx bx-edit"></i></button>
+              <button class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" style="text-align:center;padding:var(--space-10);color:var(--text-muted);">
+            <i class="bx bx-group" style="font-size:48px;display:block;margin-bottom:var(--space-4);opacity:0.3;"></i>
+            کاربری یافت نشد
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

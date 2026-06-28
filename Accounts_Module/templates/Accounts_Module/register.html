@@ -1,0 +1,96 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+
+{% block title %}ثبت‌نام — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <a href="{% url 'Home_Module:home' %}" class="logo">
+      <span class="logo-icon"><i class="bx bx-pen"></i></span>
+      <span>آریو بلاگ</span>
+    </a>
+    <h3>ایجاد حساب کاربری</h3>
+    <p class="auth-subtitle">برای شروع عضویت، اطلاعات خود را وارد کنید</p>
+
+    {% if form.non_field_errors %}
+    <div style="background:rgba(248,113,113,0.1);border:1px solid var(--danger);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-5);font-size:14px;color:var(--danger);">
+      {% for error in form.non_field_errors %}
+      <p style="margin-bottom:0;">{{ error }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="id_full_name" class="form-label">نام و نام خانوادگی</label>
+        {{ form.full_name }}
+        {% for error in form.full_name.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="id_email" class="form-label">ایمیل</label>
+        {{ form.email }}
+        {% for error in form.email.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="id_password" class="form-label">رمز عبور</label>
+        <div class="password-wrapper">
+          {{ form.password }}
+          <button type="button" class="password-toggle" aria-label="نمایش رمز عبور">
+            <i class="bx bx-show"></i>
+          </button>
+        </div>
+        {% for error in form.password.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="id_password_confirm" class="form-label">تکرار رمز عبور</label>
+        <div class="password-wrapper">
+          {{ form.password_confirm }}
+          <button type="button" class="password-toggle" aria-label="نمایش رمز عبور">
+            <i class="bx bx-show"></i>
+          </button>
+        </div>
+        {% for error in form.password_confirm.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-check">
+          {{ form.terms }}
+          <label for="id_terms"><a href="#">قوانین و مقررات</a> را مطالعه کرده و می‌پذیرم</label>
+        </label>
+        {% for error in form.terms.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">ثبت‌نام</button>
+    </form>
+
+    <div class="auth-divider">یا ادامه با</div>
+
+    <div class="social-login-btns">
+      <button class="btn-icon" aria-label="ثبت‌نام با گوگل"><i class="bx bxl-google"></i></button>
+      <button class="btn-icon" aria-label="ثبت‌نام با گیت‌هاب"><i class="bx bxl-github"></i></button>
+    </div>
+
+    <div class="auth-footer">
+      قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'Accounts_Module:login' %}">وارد شوید</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

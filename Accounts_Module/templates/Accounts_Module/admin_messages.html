@@ -1,0 +1,86 @@
+{% extends 'shared/admin_base.html' %}
+{% load persian_date_tags %}
+
+{% block title %}پیام‌های تماس — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2>
+    <i class="bx bx-envelope" style="color:var(--accent);"></i>
+    پیام‌های تماس
+  </h2>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-body" style="padding:0;">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>وضعیت</th>
+          <th>فرستنده</th>
+          <th>موضوع</th>
+          <th>تاریخ</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in messages %}
+        <tr style="{% if not msg.is_read %}background:rgba(124,92,252,0.04);{% endif %}">
+          <td>
+            {% if msg.is_read %}
+              <span class="badge badge-success">خوانده شده</span>
+            {% else %}
+              <span class="badge badge-warning">جدید</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="table-user">
+              <div class="avatar-placeholder">{{ msg.name|first }}</div>
+              <div>
+                <span>{{ msg.name }}</span>
+                <div style="font-size:12px;color:var(--text-muted);direction:ltr;">{{ msg.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="table-post-title">{{ msg.subject|truncatewords:8 }}</span></td>
+          <td>{{ msg.created_at|persian_date }}</td>
+          <td>
+            <div class="table-actions">
+              <a href="{% url 'Accounts_Module:admin_message_detail' msg.pk %}" class="table-action-btn" title="مشاهده"><i class="bx bx-show"></i></a>
+              <a href="{% url 'Accounts_Module:admin_message_delete' msg.pk %}" class="table-action-btn danger" title="حذف"><i class="bx bx-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" style="text-align:center;padding:var(--space-10);color:var(--text-muted);">
+            <i class="bx bx-envelope" style="font-size:48px;display:block;margin-bottom:var(--space-4);opacity:0.3;"></i>
+            هنوز پیامی دریافت نشده است
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if messages.has_other_pages %}
+<div style="display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-6);">
+  {% if messages.has_previous %}
+    <a href="?page={{ messages.previous_page_number }}" class="btn btn-secondary btn-sm">&laquo; قبلی</a>
+  {% endif %}
+  {% for num in messages.paginator.page_range %}
+    {% if messages.number == num %}
+      <span class="btn btn-primary btn-sm">{{ num }}</span>
+    {% else %}
+      <a href="?page={{ num }}" class="btn btn-secondary btn-sm">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if messages.has_next %}
+    <a href="?page={{ messages.next_page_number }}" class="btn btn-secondary btn-sm">بعدی &raquo;</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

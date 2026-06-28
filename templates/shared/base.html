@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}آریو بلاگ{% endblock %}</title>
+  <meta name="keywords" content="{% block keywords %}بلاگ، مقالات، آموزش، تکنولوژی{% endblock %}">
+  <meta name="description" content="{% block meta_description %}آریو بلاگ — مقالات، آموزش‌ها و اخبار روز{% endblock %}">
+  {% block extra_head %}{% endblock %}
+
+  {% include 'shared/style.html' %}
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">رفتن به محتوا</a>
+
+  <div class="page-wrapper">
+    {% include 'shared/navbar_modern.html' %}
+    {% include 'shared/mobile_menu.html' %}
+
+    <main id="main-content">
+      {% if messages %}
+      <div class="container" style="margin-top:var(--space-4);">
+        {% for message in messages %}
+        <div style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);margin-bottom:var(--space-3);font-size:14px;display:flex;align-items:center;gap:var(--space-2);
+          {% if message.tags == 'success' %}background:rgba(52,211,153,0.1);border:1px solid var(--success);color:var(--success);
+          {% elif message.tags == 'error' %}background:rgba(248,113,113,0.1);border:1px solid var(--danger);color:var(--danger);
+          {% elif message.tags == 'warning' %}background:rgba(251,191,36,0.1);border:1px solid var(--warning);color:var(--warning);
+          {% else %}background:rgba(124,92,252,0.1);border:1px solid var(--accent);color:var(--accent);{% endif %}">
+          {% if message.tags == 'success' %}<i class="bx bx-check-circle"></i>
+          {% elif message.tags == 'error' %}<i class="bx bx-error-circle"></i>
+          {% elif message.tags == 'warning' %}<i class="bx bx-error"></i>
+          {% else %}<i class="bx bx-info-circle"></i>{% endif %}
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include 'shared/footer.html' %}
+  </div>
+
+  <button class="back-to-top" aria-label="بازگشت به بالا">
+    <i class="bx bx-chevron-up"></i>
+  </button>
+
+  {% include 'shared/script.html' %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+
+{% block title %}رسانه — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2><i class="bx bx-image" style="color:var(--accent-secondary);"></i> مدیریت رسانه</h2>
+  <button class="btn btn-primary btn-sm">
+    <i class="bx bx-upload"></i> آپلود فایل
+  </button>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-body" style="text-align:center;padding:var(--space-12);color:var(--text-muted);">
+    <i class="bx bx-images" style="font-size:64px;display:block;margin-bottom:var(--space-5);opacity:0.3;"></i>
+    <h3 style="margin-bottom:var(--space-3);">کتابخانه رسانه</h3>
+    <p style="color:var(--text-secondary);max-width:400px;margin-inline:auto;">فایل‌های تصویری، ویدیویی و اسناد خود را اینجا مدیریت کنید.</p>
+    <button class="btn btn-primary" style="margin-top:var(--space-5);">
+      <i class="bx bx-upload"></i> آپلود فایل جدید
+    </button>
+  </div>
+</div>
+
+{% endblock %}

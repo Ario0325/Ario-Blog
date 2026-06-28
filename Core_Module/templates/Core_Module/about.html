@@ -1,0 +1,74 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+
+{% block title %}درباره ما — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>درباره ما</h1>
+    <p>داستان ما، ماموریتمان و تیم پشت آریو بلاگ</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="reveal" style="max-width:800px;margin-inline:auto;margin-bottom:var(--space-10);">
+    <h2 style="margin-bottom:var(--space-5);">{{ settings.about_title }}</h2>
+    <p style="font-size:17px;line-height:1.9;color:var(--text-secondary);">
+      {{ settings.about_text|linebreaksbr }}
+    </p>
+  </section>
+
+  <div class="stats-row reveal">
+    <div class="stat-card">
+      <div class="stat-number">{{ settings.stat_posts }}</div>
+      <div class="stat-label">مقاله منتشر شده</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ settings.stat_readers }}</div>
+      <div class="stat-label">خواننده ماهانه</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ settings.stat_years }}</div>
+      <div class="stat-label">سال فعالیت</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ settings.stat_authors }}</div>
+      <div class="stat-label">نویسنده فعال</div>
+    </div>
+  </div>
+
+  <section class="reveal" style="max-width:800px;margin-inline:auto;margin-bottom:var(--space-10);">
+    <h2 style="margin-bottom:var(--space-5);">{{ settings.mission_title }}</h2>
+    <p style="font-size:17px;line-height:1.9;color:var(--text-secondary);">
+      {{ settings.mission_text|linebreaksbr }}
+    </p>
+  </section>
+
+  {% if team %}
+  <section style="margin-bottom:var(--space-10);">
+    <h2 class="reveal" style="text-align:center;margin-bottom:var(--space-8);">تیم ما</h2>
+    <div class="post-grid" style="grid-template-columns:repeat(4,1fr);gap:var(--space-6);">
+      {% for member in team %}
+      <div class="team-card reveal reveal-delay-{{ forloop.counter }}">
+        {% if member.avatar %}
+        <img src="{{ member.avatar.url }}" alt="{{ member.name }}" width="80" height="80">
+        {% else %}
+        <img src="https://i.pravatar.cc/160?img={{ forloop.counter }}" alt="{{ member.name }}" width="80" height="80">
+        {% endif %}
+        <h4>{{ member.name }}</h4>
+        <div class="role">{{ member.role }}</div>
+        {% if member.bio %}
+        <p>{{ member.bio }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+
+{% endblock %}

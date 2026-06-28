@@ -1,0 +1,115 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+
+{% block title %}ویرایش پروفایل — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="{% url 'Home_Module:home' %}">خانه</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <a href="{% url 'Accounts_Module:dashboard' %}">داشبورد</a>
+      <span class="separator"><i class="bx bx-chevron-left"></i></span>
+      <span class="current">ویرایش پروفایل</span>
+    </nav>
+    <h1>ویرایش پروفایل</h1>
+  </div>
+</div>
+
+<div class="container" style="margin-bottom:var(--space-10);">
+  <div class="two-column">
+
+    <div class="main-content">
+      <div class="sidebar-widget">
+        <h3>اطلاعات شخصی</h3>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div style="display:flex;gap:var(--space-3);">
+            <div class="form-group" style="flex:1;">
+              <label for="id_first_name" class="form-label">نام</label>
+              {{ form.first_name }}
+              {% for error in form.first_name.errors %}
+              <p class="form-error">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label for="id_last_name" class="form-label">نام خانوادگی</label>
+              {{ form.last_name }}
+              {% for error in form.last_name.errors %}
+              <p class="form-error">{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_email" class="form-label">ایمیل</label>
+            {{ form.email }}
+            {% for error in form.email.errors %}
+            <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="id_phone" class="form-label">شماره تلفن</label>
+            {{ form.phone }}
+            {% for error in form.phone.errors %}
+            <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="id_bio" class="form-label">بیوگرافی</label>
+            {{ form.bio }}
+            {% for error in form.bio.errors %}
+            <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="id_avatar" class="form-label">آواتار</label>
+            {{ form.avatar }}
+            {% for error in form.avatar.errors %}
+            <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3>منوی کاربری</h3>
+        <div class="category-list">
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:dashboard' %}">
+              <i class="bx bx-grid-alt" style="margin-inline-end:8px;"></i> داشبورد
+            </a>
+          </div>
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:edit_profile' %}" style="color:var(--accent);font-weight:600;">
+              <i class="bx bx-user" style="margin-inline-end:8px;"></i> ویرایش پروفایل
+            </a>
+          </div>
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:change_password' %}">
+              <i class="bx bx-lock-alt" style="margin-inline-end:8px;"></i> تغییر رمز عبور
+            </a>
+          </div>
+          <div class="category-list-item">
+            <a href="{% url 'Accounts_Module:logout' %}" style="color:var(--danger);">
+              <i class="bx bx-log-out" style="margin-inline-end:8px;"></i> خروج
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+{% endblock %}

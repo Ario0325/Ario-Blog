@@ -1,0 +1,62 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="{% url 'Home_Module:home' %}" class="logo">
+          <span class="logo-icon"><i class="bx bx-pen"></i></span>
+          <span>{{ site_settings.logo_text|default:"آریو بلاگ" }}</span>
+        </a>
+        <p>{{ site_settings.footer_text }}</p>
+        <div class="social-links">
+          {% if site_settings.social_twitter %}<a href="{{ site_settings.social_twitter }}" class="social-link" aria-label="توییتر" target="_blank"><i class="bx bxl-twitter"></i></a>{% endif %}
+          {% if site_settings.social_instagram %}<a href="{{ site_settings.social_instagram }}" class="social-link" aria-label="اینستاگرام" target="_blank"><i class="bx bxl-instagram-alt"></i></a>{% endif %}
+          {% if site_settings.social_telegram %}<a href="{{ site_settings.social_telegram }}" class="social-link" aria-label="تلگرام" target="_blank"><i class="bx bxl-telegram"></i></a>{% endif %}
+          {% if site_settings.social_linkedin %}<a href="{{ site_settings.social_linkedin }}" class="social-link" aria-label="لینکدین" target="_blank"><i class="bx bxl-linkedin"></i></a>{% endif %}
+          {% if site_settings.social_github %}<a href="{{ site_settings.social_github }}" class="social-link" aria-label="گیت‌هاب" target="_blank"><i class="bx bxl-github"></i></a>{% endif %}
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>لینک‌های سریع</h4>
+        <div class="footer-links">
+          <a href="{% url 'Home_Module:home' %}" class="footer-link">خانه</a>
+          <a href="{% url 'Blog_Module:blog_list' %}" class="footer-link">مقالات</a>
+          <a href="{% url 'Core_Module:about' %}" class="footer-link">درباره ما</a>
+          <a href="{% url 'Core_Module:contact' %}" class="footer-link">تماس</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>دسته‌بندی‌ها</h4>
+        <div class="footer-links">
+          {% for cat in navbar_categories %}
+          <a href="{{ cat.get_absolute_url }}" class="footer-link">{{ cat.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>خبرنامه</h4>
+        <p>برای دریافت آخرین مقالات در خبرنامه عضو شوید.</p>
+        <form class="newsletter-form" action="{% url 'Core_Module:newsletter_subscribe' %}" method="post">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="ایمیل شما" dir="ltr" required>
+          <button type="submit">عضویت</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">{{ site_settings.copyright_text }}</p>
+      <div class="footer-legal">
+        <a href="#">حریم خصوصی</a>
+        <a href="#">قوانین و مقررات</a>
+      </div>
+    </div>
+  </div>
+</footer>

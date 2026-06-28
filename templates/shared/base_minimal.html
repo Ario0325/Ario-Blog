@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}آریو بلاگ{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}آریو بلاگ{% endblock %}">
+
+  {% include 'shared/style.html' %}
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">رفتن به محتوا</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'Home_Module:home' %}" class="logo">
+        <span class="logo-icon"><i class="bx bx-pen"></i></span>
+        <span>{{ site_settings.logo_text|default:"آریو بلاگ" }}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">{{ site_settings.copyright_text|default:"© ۱۴۰۳ آریو بلاگ. تمامی حقوق محفوظ است." }}</p>
+        <div class="footer-legal">
+          <a href="#">حریم خصوصی</a>
+          <a href="#">قوانین و مقررات</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

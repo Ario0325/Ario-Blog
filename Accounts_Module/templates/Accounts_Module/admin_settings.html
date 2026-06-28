@@ -1,0 +1,159 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+
+{% block title %}تنظیمات سایت — آریو بلاگ{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2><i class="bx bx-cog" style="color:var(--accent);"></i> تنظیمات سایت</h2>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="admin-dashboard-grid" style="grid-template-columns:1fr 1fr;">
+
+    <!-- ظاهر سایت -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-palette"></i> ظاهر سایت</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="form-group">
+          <label class="form-label">نام سایت</label>
+          {{ form.site_name }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">توضیحات سایت</label>
+          {{ form.site_description }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن لوگو</label>
+          {{ form.logo_text }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">تصویر هیرو (صفحه اصلی)</label>
+          {% if form.instance.hero_image %}
+            <img src="{{ form.instance.hero_image.url }}" alt="hero" style="width:100%;max-height:200px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-3);border:1px solid var(--border-color);">
+          {% endif %}
+          {{ form.hero_image }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن فوتر</label>
+          {{ form.footer_text }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن کپی‌رایت</label>
+          {{ form.copyright_text }}
+        </div>
+      </div>
+    </div>
+
+    <!-- اطلاعات تماس -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-phone"></i> اطلاعات تماس</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="form-group">
+          <label class="form-label">ایمیل</label>
+          {{ form.email }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">تلفن</label>
+          {{ form.phone }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">آدرس</label>
+          {{ form.address }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">ساعات کاری</label>
+          {{ form.working_hours }}
+        </div>
+      </div>
+    </div>
+
+    <!-- شبکه‌های اجتماعی -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-share-alt"></i> شبکه‌های اجتماعی</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="form-group">
+          <label class="form-label"><i class="bx bxl-twitter"></i> توییتر</label>
+          {{ form.social_twitter }}
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="bx bxl-instagram"></i> اینستاگرام</label>
+          {{ form.social_instagram }}
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="bx bxl-telegram"></i> تلگرام</label>
+          {{ form.social_telegram }}
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="bx bxl-linkedin"></i> لینکدین</label>
+          {{ form.social_linkedin }}
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="bx bxl-github"></i> گیت‌هاب</label>
+          {{ form.social_github }}
+        </div>
+      </div>
+    </div>
+
+    <!-- درباره ما / آمار -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3><i class="bx bx-info-circle"></i> درباره ما و آمار</h3>
+      </div>
+      <div class="admin-card-body">
+        <div class="form-group">
+          <label class="form-label">عنوان درباره ما</label>
+          {{ form.about_title }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن درباره ما</label>
+          {{ form.about_text }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">عنوان ماموریت</label>
+          {{ form.mission_title }}
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن ماموریت</label>
+          {{ form.mission_text }}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+          <div class="form-group">
+            <label class="form-label">آمار مقالات</label>
+            {{ form.stat_posts }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">آمار خوانندگان</label>
+            {{ form.stat_readers }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">آمار سال فعالیت</label>
+            {{ form.stat_years }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">آمار نویسندگان</label>
+            {{ form.stat_authors }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:var(--space-6);">
+    <button type="submit" class="btn btn-primary">
+      <i class="bx bx-check"></i> ذخیره تمام تنظیمات
+    </button>
+  </div>
+</form>
+
+{% endblock %}

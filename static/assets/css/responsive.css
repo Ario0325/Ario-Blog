@@ -1,0 +1,348 @@
+/* ============================================
+   responsive.css — All media queries (mobile-first overrides)
+   Persian Blog Frontend Template
+   Breakpoints: xs(0-575) sm(576-767) md(768-991) lg(992-1199) xl(1200+)
+   ============================================ */
+
+/* ====================
+   SM: 576px and up
+   ==================== */
+@media (min-width: 576px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+
+  .newsletter-form {
+    flex-direction: row;
+  }
+}
+
+/* ====================
+   MD: 768px and up
+   ==================== */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  /* Header */
+  .site-header {
+    height: var(--header-h-md);
+  }
+
+  .site-header.scrolled {
+    height: var(--header-h-md);
+  }
+
+  /* Typography overrides */
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); }
+  h3 { font-size: var(--fs-h3); }
+
+  /* Post grid 2 columns on md */
+  .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Stats 2 columns */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer 2 columns on md */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  /* Hero */
+  .hero-inner {
+    flex-direction: row;
+  }
+
+  /* Auth card padding */
+  .auth-card {
+    padding: var(--space-9);
+  }
+
+  .auth-wrapper {
+    padding-block: 60px;
+  }
+}
+
+/* ====================
+   LG: 992px and up
+   ==================== */
+@media (min-width: 992px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+
+  /* Header desktop */
+  .site-header {
+    height: var(--header-h-lg);
+  }
+
+  .site-header.scrolled {
+    height: var(--header-h-md);
+  }
+
+  /* Show desktop nav, hide hamburger */
+  .main-nav {
+    display: flex;
+  }
+
+  .utility-cluster {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  /* Post grid 3 columns */
+  .post-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-7);
+  }
+
+  /* Two-column layout with sidebar */
+  .two-column {
+    grid-template-columns: 1fr 33.33%;
+    gap: var(--space-8);
+  }
+
+  /* Stats 4 columns */
+  .stats-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Footer 4 columns */
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: var(--space-9);
+  }
+
+  /* Hero side-by-side */
+  .hero-inner {
+    flex-direction: row;
+    gap: var(--space-10);
+  }
+
+  /* Contact grid */
+  .contact-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* ====================
+   XL: 1200px and up
+   ==================== */
+@media (min-width: 1200px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+
+  .post-grid {
+    gap: var(--space-8);
+  }
+
+  .two-column {
+    gap: var(--space-8);
+  }
+}
+
+/* ====================
+   XS/SM: below 992px (mobile overrides)
+   ==================== */
+@media (max-width: 991px) {
+  /* Header mobile */
+  .main-nav {
+    display: none;
+  }
+
+  .utility-cluster .search-toggle,
+  .utility-cluster .search-box,
+  .utility-cluster .btn-login,
+  .utility-cluster .user-menu {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Sidebar stacks below main content */
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    margin-top: var(--space-9);
+  }
+
+  /* Mega menu hidden on mobile (use drawer instead) */
+  .mega-menu,
+  .dropdown-menu {
+    display: none;
+  }
+
+  /* Footer stacks */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  /* Hero stacks */
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-content .btn-group {
+    justify-content: center;
+  }
+
+  /* Contact stacks */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Auth card smaller padding */
+  .auth-card {
+    padding: var(--space-7);
+  }
+
+  /* Comment replies less indent */
+  .comment-replies {
+    margin-inline-start: var(--space-8);
+  }
+}
+
+/* ====================
+   XS/SM: below 576px
+   ==================== */
+@media (max-width: 575px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  /* Header smallest */
+  .site-header {
+    height: var(--header-h-sm);
+  }
+
+  .site-header.scrolled {
+    height: var(--header-h-sm);
+  }
+
+  /* Post grid single column */
+  .post-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  /* Stats single column */
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section header stacks */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  /* Pagination smaller */
+  .pagination-item {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  /* Comments less indent */
+  .comment-replies {
+    margin-inline-start: var(--space-4);
+  }
+
+  .comment-item {
+    gap: var(--space-3);
+  }
+
+  .comment-item img {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Auth card */
+  .auth-card {
+    padding: var(--space-6);
+  }
+
+  .auth-wrapper {
+    padding-block: var(--space-7);
+  }
+
+  /* Hero */
+  .hero {
+    padding-block: var(--space-9);
+  }
+
+  /* Button sizes on mobile */
+  .btn {
+    height: 44px;
+  }
+
+  /* Newsletter band */
+  .newsletter-band {
+    padding-block: var(--space-8);
+  }
+
+  /* Author bio card stacks */
+  .author-bio-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Share buttons */
+  .share-buttons {
+    flex-wrap: wrap;
+  }
+
+  /* Article meta wraps */
+  .article-meta {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,99 @@
+{% extends 'shared/admin_base.html' %}
+{% load static %}
+
+{% block title %}{% if editing %}ویرایش مقاله{% else %}مقاله جدید{% endif %} — آریو بلاگ{% endblock %}
+
+{% block extra_css %}{{ form.media }}{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+  <h2>
+    <i class="bx bx-{% if editing %}edit{% else %}plus-circle{% endif %}" style="color:var(--accent);"></i>
+    {% if editing %}ویرایش مقاله: {{ post.title }}{% else %}ایجاد مقاله جدید{% endif %}
+  </h2>
+  <a href="{% url 'Accounts_Module:admin_posts' %}" class="btn btn-secondary btn-sm">
+    <i class="bx bx-arrow-back"></i> بازگشت
+  </a>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-body">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:var(--space-6);">
+
+        <div>
+          <div class="form-group">
+            <label class="form-label">عنوان مقاله *</label>
+            {{ form.title }}
+            {% if form.title.errors %}<div class="form-error">{{ form.title.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">خلاصه</label>
+            {{ form.excerpt }}
+            {% if form.excerpt.errors %}<div class="form-error">{{ form.excerpt.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">محتوای مقاله *</label>
+            {{ form.content }}
+            {% if form.content.errors %}<div class="form-error">{{ form.content.errors.0 }}</div>{% endif %}
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-card" style="margin-bottom:var(--space-5);">
+            <div class="admin-card-header">
+              <h3 style="font-size:14px;">تنظیمات انتشار</h3>
+            </div>
+            <div class="admin-card-body">
+              <div class="form-group">
+                <label class="form-label">وضعیت</label>
+                {{ form.status }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">دسته‌بندی</label>
+                {{ form.category }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">زمان مطالعه (دقیقه)</label>
+                {{ form.read_time }}
+              </div>
+              <div class="form-group">
+                <label class="form-check">
+                  {{ form.is_featured }}
+                  <label>مقاله ویژه</label>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:var(--space-5);">
+            <div class="admin-card-header">
+              <h3 style="font-size:14px;">تصویر کاور</h3>
+            </div>
+            <div class="admin-card-body">
+              {% if editing and post.cover_image %}
+                <img src="{{ post.cover_image.url }}" alt="کاور" style="width:100%;border-radius:var(--radius-md);margin-bottom:var(--space-3);">
+              {% endif %}
+              {{ form.cover_image }}
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);border-top:1px solid var(--border-color);padding-top:var(--space-5);">
+        <button type="submit" class="btn btn-primary">
+          <i class="bx bx-check"></i> {% if editing %}ذخیره تغییرات{% else %}انتشار مقاله{% endif %}
+        </button>
+        <a href="{% url 'Accounts_Module:admin_posts' %}" class="btn btn-secondary">انصراف</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

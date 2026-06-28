@@ -1,0 +1,55 @@
+{% load static %}
+<div class="mobile-drawer-overlay"></div>
+<aside class="mobile-drawer" aria-label="منوی موبایل">
+  <nav>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item">
+        <a href="{% url 'Home_Module:home' %}" class="mobile-nav-link {% if request.path == '/' %}active{% endif %}">خانه</a>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="{% url 'Blog_Module:blog_list' %}" class="mobile-nav-link {% if request.path == '/blog/' %}active{% endif %}">مقالات</a>
+      </li>
+      <li class="mobile-nav-item">
+        <button class="mobile-nav-link mobile-nav-toggle" aria-expanded="false">
+          دسته‌بندی‌ها
+          <i class="bx bx-chevron-down chevron"></i>
+        </button>
+        <div class="mobile-submenu">
+          {% for cat in navbar_categories %}
+          <a href="{{ cat.get_absolute_url }}" class="mobile-submenu-link">{{ cat.title }}</a>
+          {% empty %}
+          <a href="{% url 'Category_Module:category_list' %}" class="mobile-submenu-link">همه دسته‌بندی‌ها</a>
+          {% endfor %}
+        </div>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="{% url 'Core_Module:about' %}" class="mobile-nav-link {% if request.path == '/about/' %}active{% endif %}">درباره ما</a>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="{% url 'Core_Module:contact' %}" class="mobile-nav-link {% if request.path == '/contact/' %}active{% endif %}">تماس</a>
+      </li>
+    </ul>
+  </nav>
+  <div class="mobile-drawer-actions">
+    {% if user.is_authenticated %}
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-3);padding:var(--space-3);background:var(--bg-elevated);border-radius:var(--radius-md);">
+      {% if user.profile.get_avatar_url %}
+      <img src="{{ user.profile.get_avatar_url }}" alt="" width="40" height="40" style="border-radius:50%;object-fit:cover;">
+      {% else %}
+      <span style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;">{{ user.get_full_name|first|default:user.username|first }}</span>
+      {% endif %}
+      <div>
+        <div style="font-size:14px;font-weight:600;">{{ user.get_full_name|default:user.username }}</div>
+        <div style="font-size:12px;color:var(--text-muted);">{{ user.email }}</div>
+      </div>
+    </div>
+    <a href="{% url 'Accounts_Module:dashboard' %}" class="btn btn-secondary btn-block" style="margin-bottom:var(--space-2);">داشبورد</a>
+    {% if user.is_staff %}
+    <a href="{% url 'Accounts_Module:admin_dashboard' %}" class="btn btn-primary btn-block" style="margin-bottom:var(--space-2);background:var(--accent);"><i class="bx bx-shield-quarter" style="margin-inline-end:4px;"></i> پنل مدیریت</a>
+    {% endif %}
+    <a href="{% url 'Accounts_Module:logout' %}" class="btn btn-primary btn-block" style="background:var(--danger);">خروج</a>
+    {% else %}
+    <a href="{% url 'Accounts_Module:login' %}" class="btn btn-primary btn-block">ورود</a>
+    {% endif %}
+  </div>
+</aside>
